@@ -1,0 +1,7 @@
+repo: opentorah/chumashquestions.org
+self: OpenTorah/chumashquestions.org
+includes:
+  - repo: dubinsky/podval-gradle
+    path: Podval/podval-gradle
+  - repo: dubinsky/site-publisher
+    path: Podval/site-publisher
