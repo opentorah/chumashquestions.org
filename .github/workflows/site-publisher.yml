@@ -3,7 +3,6 @@ name: Deploy Podval Site Publisher site to GitHub Pages
 on:
   push:
     branches: ["master"]
-  pull_request:
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -16,7 +15,7 @@ permissions:
 # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 jobs:
   test:
@@ -39,22 +38,7 @@ jobs:
         working-directory: ${{ steps.composites.outputs.working-directory }}
         run: ./gradlew --no-daemon test
 
-      - name: Cache Playwright browsers
-        if: github.event_name == 'pull_request'
-        uses: actions/cache@v6
-        with:
-          path: ~/.gradle/ms-playwright
-          key: playwright-${{ runner.os }}-ms-playwright
-
-      - name: Generate Site
-        if: github.event_name == 'pull_request'
-        working-directory: ${{ steps.composites.outputs.working-directory }}
-        env:
-          SITE_PUBLISHER_PRODUCTION: "true"
-        run: ./gradlew --no-daemon generateSite
-
   build:
-    if: github.event_name != 'pull_request'
     needs: test
     runs-on: ubuntu-latest
     steps:
