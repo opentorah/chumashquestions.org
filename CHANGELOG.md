@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+- Pages CI pins `publish-pages.yml` to `aa8ecd7253c7c340559de77d47fa15196e7c3a74`.
 - Apply plugin id `org.podval.tools.scala` 2.5.0.
 - Pin org.podval.tools.scalajs 2.5.0.
 - chore: dependency updates
